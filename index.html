@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="header" id="home">
+  <div class="section__container header__container">
+    <p class="section__subheader">ABOUT US</p>
+    <h1>The Perfect<br />Base For You</h1>
+    <a href="{{ url_for('rooms_page') }}" class="btn">Take A Tour</a>
+  </div>
+</header>
+
+<section class="booking">
+  <div class="section__container booking__container">
+    <form action="{{ url_for('rooms_page') }}" method="get">
+      <div class="input__group">
+        <label for="arrival">Arrival Date</label>
+        <input type="date" name="checkin" placeholder="Your Arrival Date" />
+      </div>
+      <div class="input__group">
+        <label for="departure">Departure Date</label>
+        <input type="date" name="checkout" placeholder="Your Departure Date" />
+      </div>
+      <div class="input__group">
+        <label for="city">City</label>
+        <input type="text" name="city" placeholder="Enter City" />
+      </div>
+      <button class="btn">Check Availability</button>
+    </form>
+  </div>
+</section>
+
+<section class="room__container" id="room">
+  <p class="section__subheader">ROOMS</p>
+  <h2 class="section__header">Hand Picked Rooms</h2>
+  <div class="room__grid">
+    {% for r in featured %}
+    <div class="room__card">
+      <img src="{{ url_for('static', filename=r.image) }}" alt="room" />
+      <div class="room__card__details">
+        <div>
+          <h4>{{ r.name }}</h4>
+          <p>{{ r.description }}</p>
+        </div>
+        <h3>Rs.{{ r.price }}<span>/night</span></h3>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Recommended Rooms Section -->
+<section class="room__container" id="recommendations">
+  <p class="section__subheader">RECOMMENDED</p>
+  <h2 class="section__header">Recommended For You</h2>
+  <div class="room__grid" id="recommended-rooms">
+    <div class="loader" aria-label="Loading recommendations"></div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="section__container intro__container">
+    <div class="intro__cotent">
+      <p class="section__subheader">INTRO VIDEO</p>
+      <h2 class="section__header">Meet With Our Luxury Place</h2>
+      <p class="section__description">
+        Whether you're seeking a cozy and exclusive hideaway or an immersive
+        journey beneath the surface, HOTELEASE promises to be an
+        unforgettable stay, where the depths of comfort and excitement await
+        your arrival.
+      </p>
+      <a href="{{ url_for('rooms_page') }}" class="btn">Book Now</a>
+    </div>
+    <div class="intro__video">
+      <video src="{{ url_for('static', filename='assets/luxury.mp4') }}" autoplay muted loop></video>
+    </div>
+  </div>
+</section>
+
+<section class="section__container feature__container" id="feature">
+  <p class="section__subheader">FACILITIES</p>
+  <h2 class="section__header">Core Features</h2>
+  <div class="feature__grid">
+    <div class="feature__card"><span><i class="ri-thumb-up-line"></i></span><h4>High Ratings</h4><p>Curated hotels with excellent reviews.</p></div>
+    <div class="feature__card"><span><i class="ri-time-line"></i></span><h4>Quiet Hours</h4><p>Peaceful stays for deep rest.</p></div>
+    <div class="feature__card"><span><i class="ri-map-pin-line"></i></span><h4>Best Locations</h4><p>Prime spots across major cities.</p></div>
+    <div class="feature__card"><span><i class="ri-close-circle-line"></i></span><h4>Free Cancellation</h4><p>Flexible booking options.</p></div>
+    <div class="feature__card"><span><i class="ri-wallet-line"></i></span><h4>Payment Options</h4><p>Multiple secure payments.</p></div>
+    <div class="feature__card"><span><i class="ri-coupon-line"></i></span><h4>Special Offers</h4><p>Deals tailored to you.</p></div>
+  </div>
+</section>
+
+<section class="section__container news__container" id="news">
+  <div class="news__header">
+    <div>
+      <p class="section__subheader">BLOG</p>
+      <h2 class="section__header">News Feeds</h2>
+    </div>
+    <div class="section__nav">
+      <span><i class="ri-arrow-left-line"></i></span>
+      <span><i class="ri-arrow-right-line"></i></span>
+    </div>
+  </div>
+  <div class="news__grid">
+    <div class="news__card">
+      <img src="{{ url_for('static', filename='assets/news-1.jpg') }}" alt="news" />
+      <div class="news__card__title"><p>25th March 2022</p><p>By Sudhir</p></div>
+      <h4>Exploring Local Culinary Gems: A Foodie's Guide.</h4>
+      <p>Join Sudhir as he explores the neighborhood around our hotels.</p>
+    </div>
+    <div class="news__card">
+      <img src="{{ url_for('static', filename='assets/news-2.jpg') }}" alt="news" />
+      <div class="news__card__title"><p>15th June 2022</p><p>By Shikhar</p></div>
+      <h4>Balancing Mind, Body, and Soul at Our Hotel.</h4>
+      <p>Discover spa treatments, fitness facilities, and mindfulness practices.</p>
+    </div>
+    <div class="news__card">
+      <img src="{{ url_for('static', filename='assets/news-3.jpg') }}" alt="news" />
+      <div class="news__card__title"><p>22th October 2025</p><p>By Teammates</p></div>
+      <h4>Exploring Outdoor Activities Near Our Hotel.</h4>
+      <p>Hiking, biking trails, water sports and wildlife encounters.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

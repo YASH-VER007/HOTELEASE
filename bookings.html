@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section__container" style="padding-top:8rem">
+  <p class="section__subheader">BOOKINGS</p>
+  <h2 class="section__header">My Bookings</h2>
+  <div class="room__grid">
+    {% for b in bookings %}
+    <div class="room__card">
+      <img src="{{ url_for('static', filename=b.hotel.image) }}" alt="room" />
+      <div class="room__card__details">
+        <div>
+          <h4>{{ b.hotel.name }}</h4>
+          <p>{{ b.hotel.description }}</p>
+          <small>Check-in: {{ b.checkin }} | Check-out: {{ b.checkout }} | Guests: {{ b.guests }}</small>
+        </div>
+        <h3>Rs.{{ b.hotel.price }}<span>/night</span></h3>
+      </div>
+    </div>
+    {% else %}
+      <p>No bookings yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

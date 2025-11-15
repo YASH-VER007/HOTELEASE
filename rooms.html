@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section__container" style="padding-top:8rem">
+  <p class="section__subheader">ROOMS</p>
+  <h2 class="section__header">Browse All Rooms</h2>
+  <form method="get" action="{{ url_for('rooms_page') }}" style="margin-top:1rem">
+    <label for="city">Filter by City:</label>
+    <select name="city" id="city" onchange="this.form.submit()">
+      <option value="">All</option>
+      {% for c in cities %}
+        <option value="{{ c }}" {% if selected_city==c %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+  </form>
+  <div class="room__grid">
+    {% for r in rooms %}
+    <div class="room__card">
+      <img src="{{ url_for('static', filename=r.image) }}" alt="room" />
+      <div class="room__card__details">
+        <div>
+          <h4>{{ r.name }}</h4>
+          <p>{{ r.description }}</p>
+          <small>City: {{ r.city }} | Type: {{ r.type }} | Rating: {{ r.rating }}</small>
+        </div>
+        <div style="text-align:right">
+          <h3>Rs.{{ r.price }}<span>/night</span></h3>
+          <form method="post" action="{{ url_for('book', hotel_id=r._id) }}" style="margin-top:0.5rem">
+            <input type="date" name="checkin" required />
+            <input type="date" name="checkout" required />
+            <input type="number" name="guests" min="1" value="1" style="width:70px" />
+            <button class="btn" style="margin-top:0.5rem">Book</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
